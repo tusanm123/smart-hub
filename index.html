@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART HUB | Accesorios para Celular</title>
+    <!-- Enlace a FontAwesome para íconos (WhatsApp, características, etc.) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Paleta de colores basada en tu imagen */
+        :root {
+            --primary-blue: #021e3d; /* Azul oscuro del fondo */
+            --accent-green: #67c129; /* Verde de los botones/textos */
+            --light-bg: #f5f7fa;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        /* --- Barra de Navegación --- */
+        header {
+            background-color: var(--primary-blue);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--accent-green);
+            color: var(--primary-blue);
+        }
+
+        /* --- Sección de Inicio (Hero) --- */
+        #inicio {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #052c5c 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        #inicio h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        #inicio h1 .verde { color: var(--accent-green); }
+        #inicio h1 .blanco-caja { 
+            background-color: var(--white);
+            color: var(--primary-blue);
+            padding: 5px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 2.5rem;
+        }
+
+        .slogan-destacado {
+            background-color: var(--accent-green);
+            color: var(--white);
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 20px;
+            font-style: italic;
+            border: 3px solid var(--white);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .slogan-destacado .amarillo { color: #fff200; }
+
+        /* --- Características (Iconos) --- */
+        .caracteristicas-container {
+            background-color: var(--white);
+            max-width: 900px;
+            margin: -30px auto 40px;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .caracteristica {
+            text-align: center;
+            padding: 15px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .caracteristica i {
+            font-size: 2.5rem;
+            color: var(--white);
+            background-color: var(--accent-green);
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        
+        .c-azul i { background-color: #0b4b8a; }
+        
+        .caracteristica p {
+            font-weight: 800;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Slogan Intermedio --- */
+        .slogan-intermedio {
+            background-color: var(--primary-blue);
+            color: var(--accent-green);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            font-style: italic;
+        }
+        .slogan-intermedio span {
+            color: var(--white);
+            display: block;
+            font-size: 1.4rem;
+            margin-top: 5px;
+        }
+
+        /* --- Catálogo de Productos --- */
+        #productos {
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        #productos h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--primary-blue);
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .producto-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eaeaea;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .producto-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background-color: #fff;
+            border-bottom: 1px solid #eaeaea;
+            padding: 10px;
+        }
+
+        .producto-info {
+            padding: 15px;
+        }
+
+        .btn-comprar {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-blue);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-comprar:hover {
+            background: var(--accent-green);
+            color: var(--primary-blue);
+        }
+
+        /* --- Sellos de Confianza y Contacto --- */
+        #contacto {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 40px 5%;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 10px;
+        }
+
+        .badge-item i {
+            font-size: 2rem;
+            color: var(--accent-green);
+        }
+
+        .badge-item p {
+            font-weight: bold;
+            font-size: 1.1rem;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .contacto-whatsapp {
+            text-align: center;
+            background-color: var(--accent-green);
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contacto-whatsapp h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .contacto-whatsapp a {
+            color: var(--white);
+            font-size: 3rem;
+            font-weight: 900;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        footer {
+            background-color: #011224;
+            color: #777;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Botón Flotante de WhatsApp --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            #inicio h1 { font-size: 2.2rem; }
+            #inicio h1 .blanco-caja { font-size: 1.5rem; }
+            .slogan-destacado { font-size: 1.2rem; }
+            .contacto-whatsapp a { font-size: 2rem; }
+            .whatsapp-float { bottom: 20px; right: 20px; }
+            .caracteristica { min-width: 45%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <header>
+        <a href="#inicio" class="logo">SMART HUB</a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Catálogo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección Hero / Inicio -->
+    <section id="inicio">
+        <h1>LA MEJOR <br><span class="verde">CONEXIÓN</span><br><span class="blanco-caja">AL MEJOR PRECIO</span></h1>
+        
+        <div class="slogan-destacado">
+            <i class="far fa-star"></i> LLÉVATE <span class="amarillo">MÁS FUNCIONES</span><br> POR MENOS DINERO
+        </div>
+    </section>
+
+    <!-- Características (Iconos) -->
+    <div class="caracteristicas-container">
+        <div class="caracteristica">
+            <i class="fas fa-bolt"></i>
+            <p>Carga<br>Rápida</p>
+        </div>
+        <div class="caracteristica c-azul">
+            <i class="fas fa-exchange-alt"></i>
+            <p>Transmisión<br>De Datos</p>
+        </div>
+        <div class="caracteristica">
+            <i class="fas fa-sitemap"></i>
+            <p>4 en 1<br>Multifuncional</p>
+        </div>
+        <div class="caracteristica c-azul">
+            <i class="fas fa-check-shield"></i>
+            <p>Calidad<br>Garantizada</p>
+        </div>
+    </div>
+
+    <!-- Slogan Intermedio -->
+    <div class="slogan-intermedio">
+        ACCESORIOS TECNOLÓGICOS DE CALIDAD
+        <span>PARA MANTENERTE SIEMPRE CONECTADO</span>
+    </div>
+
+    <!-- Catálogo de Imágenes -->
+    <section id="productos">
+        <h2>Catálogo de Productos</h2>
+        <div class="grid-productos">
+            <!-- Tarjetas de producto generadas a partir de tus enlaces -->
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/3dtbqt3Z/1-1.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/njfdm51t/31-bh-QHr-Aa-L.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/WFc9ZKwy/31CQao-Kyp-L.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/G4NgL98v/35w-dual.webp" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/Sn51Sj2z/51JDc-Tyv-Tj-L.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/B8KYXsH6/51x-SHbbhj-DL.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/Kkh9TVDV/71Jxb-Ctv-PHL.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/k67pZzRv/D-NQ-NP-2X-741945-MLM42179911848-062020-F.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/4nJPTpLn/1-1.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/yD9pNsF9/1184313665.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/1gQCn2HM/41LL0n-D7i-SL-UF1000-1000-QL80.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/VJMZNmjS/D-NQ-NP-622691-MLM89754402178-082025-O.webp" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/94h8RKpx/D-NQ-NP-845273-MLM79563949627-092024-O-lote-10pz-cable-usb-a-tipo-c-30a-marca-nebro-1m-longitud.webp" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/BLNxvwYB/1000069289.png" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/dkJ2wKBT/61Iau-I1J72L.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/WFsGTPnD/61N2P7k-Zu8L.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/1nyGsZHf/images-(2).jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/ppGTGM7S/31gk-LMAxp-WL.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/4YY3jFRY/61z-SBgk2Y-L.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/HrrLFP1V/Accesorios-Audifonos-y-Microfonos-Beats-MHAJ2AM-B-144840-l-Npw-Ak-XDGAWCeoij.jpg" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/k225LhP9/D-NQ-NP-793825-MLM90899059974-082025-O-audifonos-1hora-inalambricos-bluetooth-diadema-microfono.webp" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+            <div class="producto-card">
+                <img src="https://i.postimg.cc/Tp7w7vSF/D-NQ-NP-815545-MLA99963554609-112025-O.webp" alt="Accesorio Celular">
+                <div class="producto-info"><a href="https://wa.me/525615864343" class="btn-comprar" target="_blank">Consultar por WhatsApp</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto y Sellos de Confianza -->
+    <section id="contacto">
+        <!-- Sellos -->
+        <div class="trust-badges">
+            <div class="badge-item">
+                <i class="fas fa-shield-alt"></i>
+                <p>Confianza<br>en cada compra</p>
+            </div>
+            <div class="badge-item">
+                <i class="fas fa-tags"></i>
+                <p>Precios<br>Accesibles</p>
+            </div>
+            <div class="badge-item">
+                <i class="fas fa-thumbs-up"></i>
+                <p>Clientes<br>Satisfechos</p>
+            </div>
+        </div>
+
+        <!-- Botón de WhatsApp Gigante -->
+        <div class="contacto-whatsapp">
+            <h3>¡Contáctanos Ahora!</h3>
+            <a href="https://wa.me/525615864343" target="_blank">
+                <i class="fab fa-whatsapp"></i> 56 15864343
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SMART HUB. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/525615864343" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+  </html>
